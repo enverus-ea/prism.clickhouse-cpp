@@ -76,4 +76,14 @@ using ColumnPolygon = ColumnGeo<ColumnArrayT<ColumnRing>, Type::Code::Polygon>;
  */
 using ColumnMultiPolygon = ColumnGeo<ColumnArrayT<ColumnPolygon>, Type::Code::MultiPolygon>;
 
+/**
+ * Represents a LineString column.
+ */
+using ColumnLineString = ColumnGeo<ColumnArrayT<ColumnPoint>, Type::Code::LineString>;
+
+/**
+ * Represents a MultiLineString column.
+ */
+using ColumnMultiLineString = ColumnGeo<ColumnArrayT<ColumnLineString>, Type::Code::MultiLineString>;
+
 }  // namespace clickhouse

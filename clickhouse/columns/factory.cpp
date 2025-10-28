@@ -129,6 +129,12 @@ static ColumnRef CreateTerminalColumn(const TypeAst& ast) {
     case Type::MultiPolygon:
         return std::make_shared<ColumnMultiPolygon>();
 
+    case Type::LineString:
+        return std::make_shared<ColumnLineString>();
+
+    case Type::MultiLineString:
+        return std::make_shared<ColumnMultiLineString>();
+
     default:
         return nullptr;
     }

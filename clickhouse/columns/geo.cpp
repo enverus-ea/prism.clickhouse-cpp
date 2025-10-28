@@ -15,6 +15,10 @@ TypeRef CreateGeoType() {
         return Type::CreatePolygon();
     } else if constexpr (type_code == Type::Code::MultiPolygon) {
         return Type::CreateMultiPolygon();
+    } else if constexpr (type_code == Type::Code::LineString) {
+        return Type::CreateLineString();
+    } else if constexpr (type_code == Type::Code::MultiLineString) {
+        return Type::CreateMultiLineString();
     }
 }
 
@@ -104,5 +108,9 @@ template class ColumnGeo<ColumnArrayT<ColumnPoint>, Type::Code::Ring>;
 template class ColumnGeo<ColumnArrayT<ColumnRing>, Type::Code::Polygon>;
 
 template class ColumnGeo<ColumnArrayT<ColumnPolygon>, Type::Code::MultiPolygon>;
+
+template class ColumnGeo<ColumnArrayT<ColumnPoint>, Type::Code::LineString>;
+
+template class ColumnGeo<ColumnArrayT<ColumnLineString>, Type::Code::MultiLineString>;
 
 }  // namespace clickhouse

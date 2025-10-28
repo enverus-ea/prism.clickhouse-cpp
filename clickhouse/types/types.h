@@ -56,7 +56,9 @@ public:
         Point,
         Ring,
         Polygon,
-        MultiPolygon
+        MultiPolygon,
+        LineString,
+        MultiLineString
     };
 
     using EnumItem = std::pair<std::string /* name */, int16_t /* value */>;
@@ -141,6 +143,10 @@ public:
     static TypeRef CreatePolygon();
 
     static TypeRef CreateMultiPolygon();
+
+    static TypeRef CreateLineString();
+
+    static TypeRef CreateMultiLineString();
 
 private:
     uint64_t GetTypeUniqueId() const;

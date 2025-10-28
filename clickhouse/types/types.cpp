@@ -52,6 +52,8 @@ const char* Type::TypeName(Type::Code code) {
         case Type::Code::Ring:           return "Ring";
         case Type::Code::Polygon:        return "Polygon";
         case Type::Code::MultiPolygon:   return "MultiPolygon";
+        case Type::Code::LineString:     return "LineString";
+        case Type::Code::MultiLineString: return "MultiLineString";
     }
 
     return "Unknown type";
@@ -82,6 +84,9 @@ std::string Type::GetName() const {
         case Ring:
         case Polygon:
         case MultiPolygon:
+        case LineString:
+        case MultiLineString:
+       
             return TypeName(code_);
         case FixedString:
             return As<FixedStringType>()->GetName();
@@ -141,6 +146,8 @@ uint64_t Type::GetTypeUniqueId() const {
         case Ring:
         case Polygon:
         case MultiPolygon:
+        case LineString:
+        case MultiLineString:
             // For simple types, unique ID is the same as Type::Code
             return code_;
 
@@ -263,6 +270,15 @@ TypeRef Type::CreatePolygon() {
 TypeRef Type::CreateMultiPolygon() {
     return TypeRef(new Type(Type::MultiPolygon));
 }
+
+TypeRef Type::CreateLineString() {
+    return TypeRef(new Type(Type::LineString));
+}
+
+TypeRef Type::CreateMultiLineString() {
+    return TypeRef(new Type(Type::MultiLineString));
+}
+
 
 /// class ArrayType
 
